@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ImportSmart Web</title>
+<style>
+body{font-family:Arial; margin:20px;}
+input, select, button{margin:5px; padding:5px;}
+#semaforo{width:50px;height:50px;background:gray;}
+table{border-collapse:collapse;margin-top:10px;}
+td,th{border:1px solid black;padding:5px;}
+</style>
+</head>
+
+<body>
+
+<h2>ImportSmart Web</h2>
+
+Nombre <input id="nombre"><br>
+Precio USD <input id="precio" type="number"><br>
+Peso lb <input id="peso" type="number"><br>
+TRM <input id="trm" type="number"><br>
+Precio venta <input id="venta" type="number"><br>
+
+Casillero
+<select id="casillero">
+<option value="3.5">Economico 3.5</option>
+<option value="5">Rapido 5</option>
+<option value="6.5">Premium 6.5</option>
+</select><br>
+
+<button onclick="calcular()">Calcular</button>
+<button onclick="limpiar()">Limpiar</button>
+
+<h3>Resultado</h3>
+<p id="resultado"></p>
+
+<div id="semaforo"></div>
+
+<h3>Tabla</h3>
+<table id="tabla">
+<tr>
+<th>Nombre</th>
+<th>Costo</th>
+<th>Venta</th>
+<th>Ganancia</th>
+<th>Margen</th>
+</tr>
+</table>
+
+<h3 id="total">Ganancia total: 0</h3>
+
+<script>
+
+let totalGanancia = 0;
+
+function calcular(){
+let nombre = document.getElementById("nombre").value;
+let precio = parseFloat(document.getElementById("precio").value);
+let peso = parseFloat(document.getElementById("peso").value);
+let trm = parseFloat(document.getElementById("trm").value);
+let venta = parseFloat(document.getElementById("venta").value);
+let costoLibra = parseFloat(document.getElementById("casillero").value);
+
+let envio = peso * costoLibra;
+let impuesto = precio > 200 ? precio * 0.19 : 0;
+let totalCOP = (precio + envio + impuesto) * trm;
+
+let ganancia = venta - totalCOP;
+let margen = (ganancia / venta) * 100;
+
+let minimo = totalCOP;
+let recomendado = totalCOP * 1.3;
+
+let semaforo = document.getElementById("semaforo");
+
+if(margen < 10) semaforo.style.background = "red";
+else if(margen < 25) semaforo.style.background = "yellow";
+else semaforo.style.background = "green";
+
+document.getElementById("resultado").innerText =
+`Producto: ${nombre}
+Total: ${totalCOP.toFixed(2)}
+Ganancia: ${ganancia.toFixed(2)}
+Margen: ${margen.toFixed(2)}%
+Minimo: ${minimo.toFixed(2)}
+Recomendado: ${recomendado.toFixed(2)}`;
+
+let tabla = document.getElementById("tabla");
+
+let fila = tabla.insertRow();
+fila.insertCell(0).innerText = nombre;
+fila.insertCell(1).innerText = totalCOP.toFixed(2);
+fila.insertCell(2).innerText = venta.toFixed(2);
+fila.insertCell(3).innerText = ganancia.toFixed(2);
+fila.insertCell(4).innerText = margen.toFixed(2);
+
+totalGanancia += ganancia;
+document.getElementById("total").innerText =
+"Ganancia total: " + totalGanancia.toFixed(2);
+}
+
+function limpiar(){
+document.getElementById("nombre").value="";
+document.getElementById("precio").value="";
+document.getElementById("peso").value="";
+document.getElementById("trm").value="";
+document.getElementById("venta").value="";
+document.getElementById("resultado").innerText="";
+}
+
+</script>
+
+</body>
+</html>
